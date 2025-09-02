@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zomato</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    .bg-danger {
+      background: linear-gradient(45deg, black, red);
+    }
+    .card-header {
+      height: 180px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .card-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-danger p-4">
+    <a class="navbar-brand text-white" href="#">Zomato</a>
+  </nav>
+
+  <div class="container my-4">
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search food...">
+      </div>
+      <div class="col-md-8 text-end">
+        <button class="btn btn-outline-dark btn-sm me-2" onclick="filterCategory('all')">All</button>
+        <button class="btn btn-outline-success btn-sm me-2"  onclick="filterType('Veg')">Veg</button>
+        <button class="btn btn-outline-danger btn-sm" onclick="filterType('Non-Veg')">Non-Veg</button>
+      </div>
+    </div>
+
+    <div class="row" id="displayEle"></div>
+
+    <hr>
+    <h4 class="text-center text-primary">Cart Summary</h4>
+    <div id="cart" class="mt-3"></div>
+    <h5 class="text-end">Total (incl. tax): ₹<span id="totalPrice">0</span></h5>
+
+    <div class="text-end">
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cartModal">
+        View Cart Summary
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title" id="cartModalLabel">Your Cart Summary</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="modalCartContent">
+          <!-- Cart content injected here -->
+        </div>
+        <div class="modal-footer">
+          <h5 class="me-auto">Total: ₹<span id="modalTotal">0</span></h5>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-success">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let items = [
+      { id: 101, name: "Chicken Biryani", category: "Chicken", type: "Non-Veg", img_url: "https://madhurasrecipe.com/wp-content/uploads/2022/12/Chicken-Biryani-Featured.jpg", price: 369, qty: 1 },
+      { id: 102, name: "Chicken Tandoori", category: "Chicken", type: "Non-Veg", img_url: "https://www.cubesnjuliennes.com/wp-content/uploads/2022/12/Tandoori-Chicken-Recipe-500x375.jpg", price: 199, qty: 1 },
+      { id: 103, name: "Fish Fry", category: "Fish", type: "Non-Veg", img_url: "https://c.ndtvimg.com/2020-01/op8grfc_fish_625x300_11_January_20.jpg", price: 249, qty: 1 },
+      { id: 104, name: "Mutton Biryani", category: "Mutton", type: "Non-Veg", img_url: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/03/Best-Mutton-Biryani-Recipe.jpg", price: 469, qty: 1 },
+      { id: 105, name: "Chicken Curry", category: "Chicken", type: "Non-Veg", img_url: "https://www.foodiaq.com/wp-content/uploads/2024/11/Chicken-Curry.jpg", price: 140, qty: 1 },
+      { id: 106, name: "Paneer Butter Masala", category: "Veg", type: "Veg", img_url: "https://aartimadan.com/wp-content/uploads/2023/11/Paneer-Butter-Masala-Restaurant-Style.jpg", price: 220, qty: 1 },
+      { id: 107, name: "Veg Biryani", category: "Veg", type: "Veg", img_url: "https://www.livofy.com/health/wp-content/uploads/2023/03/fq5cs53_biryani-doubletree-by-hilton_625x300_12_April_22-1024x576.jpg", price: 180, qty: 1 }
+    ];
+
+    let cart = [];
+    let filteredItems = [...items];
+
+    const displayEle = document.getElementById('displayEle');
+    const searchInput = document.getElementById('searchInput');
+
+    searchInput.addEventListener("input", () => {
+      const value = searchInput.value.toLowerCase();
+      filteredItems = items.filter(item => item.name.toLowerCase().includes(value));
+      display();
+    });
+
+    function filterCategory(category) {
+      filteredItems = category === "all" ? [...items] : items.filter(item => item.category === category);
+      display();
+    }
+
+    function filterType(type) {
+      filteredItems = items.filter(item => item.type === type);
+      display();
+    }
+
+    function display() {
+      let res = '';
+      filteredItems.forEach(item => {
+        const isInCart = cart.find(c => c.id === item.id);
+        res += `
+          <div class="col-md-3 mb-4">
+            <div class="card h-100">
+              <div class="card-header">
+                <img src="${item.img_url}" alt="">
+              </div>
+              <div class="card-body text-center">
+                <h5 class="text-danger">${item.name}</h5>
+                <h6><i class="bi bi-currency-rupee"></i> ${item.price}</h6>
+                <span class="badge bg-${item.type === 'Veg' ? 'success' : 'danger'} mb-2">${item.type}</span><br>
+                <button class="btn btn-sm btn-outline-primary mt-2" onclick="addToCart(${item.id})" ${isInCart ? 'disabled' : ''}>
+                  ${isInCart ? 'In Cart' : 'Add to Cart'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      displayEle.innerHTML = res;
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        const item = items.find(item => item.id === id);
+        cart.push({ ...item });
+      }
+      renderCart();
+      display();
+    }
+
+    function incQty(id) {
+      cart.forEach(item => {
+        if (item.id === id) item.qty++;
+      });
+      renderCart();
+    }
+
+    function decQty(id) {
+      cart = cart.map(item => {
+        if (item.id === id) item.qty--;
+        return item;
+      }).filter(item => item.qty > 0);
+      renderCart();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+      display();
+    }
+
+    function getTotal() {
+      const subtotal = cart.reduce((total, item) => total + item.price * item.qty, 0);
+      const tax = subtotal * 0.05;
+      return Math.round(subtotal + tax);
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        document.getElementById("cart").innerHTML = "<p class='text-muted'>Your cart is empty.</p>";
+        document.getElementById("totalPrice").innerText = "0";
+        saveCart();
+        return;
+      }
+
+      let res = `<ul class="list-group">`;
+      cart.forEach(item => {
+        res += `
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            ${item.name}
+            <span>
+              <button class="btn btn-sm btn-outline-danger" onclick="decQty(${item.id})"><i class="bi bi-dash-circle"></i></button>
+              <span class="mx-2">${item.qty}</span>
+              <button class="btn btn-sm btn-outline-success" onclick="incQty(${item.id})"><i class="bi bi-plus-circle"></i></button>
+              <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeItem(${item.id})"><i class="bi bi-trash"></i></button>
+            </span>
+          </li>
+        `;
+      });
+      res += `</ul>`;
+      document.getElementById("cart").innerHTML = res;
+      document.getElementById("totalPrice").innerText = getTotal();
+      saveCart();
+    }
+
+    document.getElementById("cartModal").addEventListener("show.bs.modal", () => {
+      let html = `<ul class="list-group">`;
+      cart.forEach(item => {
+        html += `
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            ${item.name} × ${item.qty}
+            <span>₹${item.price * item.qty}</span>
+          </li>
+        `;
+      });
+      html += `</ul>`;
+      document.getElementById("modalCartContent").innerHTML = html;
+      document.getElementById("modalTotal").innerText = getTotal();
+    });
+
+    function saveCart() {
+      localStorage.setItem("zomatoCart", JSON.stringify(cart));
+    }
+
+    function loadCart() {
+      const saved = localStorage.getItem("zomatoCart");
+      if (saved) cart = JSON.parse(saved);
+    }
+
+    window.onload = () => {
+      loadCart();
+      renderCart();
+      display();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="../fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.css">
+    
+    <title>Document</title>
+    <style>
+        *
+        {
+            margin: 0px;
+        }
+        nav
+        {
+            text-align: center;
+            background-color: white;
+            padding: 10px;
+
+        }
+        body
+        {
+            background-color: rgb(230, 224, 224);
+        }
+        nav>a
+        {
+            font-size: 15px;
+            text-decoration: none;
+            margin-right: 40px;
+            color: black;
+        }
+        a:hover
+        {
+            color: orange;
+        }
+        .a
+        {
+            color: orange;
+        }
+        h1
+        {
+            text-align: left;
+            margin-left: 100px;
+            font-style: italic;
+        }
+        h1::first-letter
+        {
+            color: orange;
+        }
+        h6
+        {
+            text-align: left;
+            margin-right: 100px;
+            font-size: 14px;
+            display: inline;
+        }
+        nav>button
+        {
+            background-color: black;
+            color: white;
+            
+        }
+        .container
+        {
+            display: flex;
+            gap: 17px;
+
+        }
+        .container2
+        {
+            display: flex;
+            gap: 15px;
+        }
+        .container2>.one{
+            height: 320px;
+            width: 460px;
+            border: 2px solid black;
+            background:linear-gradient(135deg,black,blue);
+            color: white;
+            margin-left: 30PX;
+        }
+        .container2>.one>h4
+        {
+            color: orange;
+            text-align: center;
+            text-decoration: underline;
+        }
+        .container2>.one>p
+        {
+          margin: 15px;  
+        }
+        .container2>.two{
+            height: 320px;
+            width: 460px;
+            border: 2px solid black;
+            margin-left: 10PX;
+        }
+        .container2>.two>h4
+        {
+            color: orange;
+            text-align: center;
+            text-decoration: underline;
+        }
+        .container2>.two>p
+        {
+          margin: 15px;  
+        }
+        .container2>.three{
+            height: 320px;
+            width: 460px;
+            border: 2px solid black;
+            margin-left: 10PX;
+            text-align: center;
+        }
+         .container2>.three>h4
+        {
+            color: orange;
+            text-align: center;
+            text-decoration: underline;
+        }
+        .container2>.three>div
+        {
+            background-color: black;
+            color: white;
+        }
+        .container2>.three>span
+        {
+            background-color: orange;
+            color: white;
+        }
+         .container2>.three>div
+        {
+          margin: 15px;  
+        }
+          .container3
+        {
+            display: flex;
+            gap: 17px;
+            margin-top: 10px;
+            text-align: center;
+        }
+         .container3>.four{
+            height: 100px;
+            width: 230px;
+            border: 2px solid black;
+            margin-left: 10PX;
+        }
+        .container3>.four>h4
+        {
+            color: orange;
+            text-align: center;
+            background-color: rgb(15, 14, 14);
+        }
+         .container3>.five{
+            height: 100px;
+            width: 230px;
+            border: 2px solid black;
+            margin-left: 10PX;
+            
+        }
+         .container3>.five>h4
+        {
+            color: orange;
+            text-align: center;
+            background-color: rgb(15, 14, 14) ;
+        }
+         .container3>.six{
+            height: 100px;
+            width: 230px;
+            border: 2px solid black;
+            margin-left: 10PX;
+            
+        }
+         .container3>.six>h4
+        {
+            color: orange;
+            text-align: center;
+            background-color: rgb(15, 14, 14) ;
+        }
+         .container3>.seven{
+            height: 100px;
+            width: 230px;
+            border: 2px solid black;
+            margin-left: 10PX;
+            
+        }
+         .container3>.seven>h4
+        {
+            color: orange;
+            text-align: center;
+            background-color: rgb(15, 14, 14) ;
+        }
+         .container3>.eight{
+            height: 100px;
+            width: 230px;
+            border: 2px solid black;
+            margin-left: 10PX;
+            
+        }
+         .container3>.eight>h4
+        {
+            color: orange;
+            text-align: center;
+            background-color: rgb(15, 14, 14) ;
+        }
+         .container3>.nine{
+            height: 100px;
+            width: 230px;
+            border: 2px solid black;
+            margin-right: 10PX;
+            
+        }
+         .container3>.nine>h4
+        {
+            color: orange;
+            text-align: center;
+            background-color: rgb(15, 14, 14) ;
+            margin-right: 10px;
+        }
+          .container4
+        {
+           
+            
+            margin-top: 10px;
+            text-align: center;
+            border: 2px solid black;
+            height: 120px;
+        }
+        .container4>.ten>h4
+        {
+            color: white;
+            text-align: center;
+            background-color: rgb(35, 32, 32) ;
+        }
+        .container4>.ten>p
+        {
+         margin: 10px;   
+        }
+        .container4>.ten>.a
+        {
+            color: orange;
+        }
+        .container4>.ten>.b
+        {
+            background-color: orange;
+            color: white;
+        }
+        .container5
+        {
+            display: flex;
+             margin-top: 10px;
+            text-align: center;
+            border: 2px solid black;
+            height: 50px;
+            justify-content: space-around;
+            position: sticky;
+            bottom: 0px;
+        }
+        .container5>div{
+            padding-top: 13px;
+        }
+       
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Jspiders</h1>
+        <h6>Trainin & Development Center</h6>
+        <a href="" class="a"></i>HOME</a>
+        <a href="">COURSES</a>
+        <a href="">BATCHES</a>
+        <a href="">CORPORATES</a>
+        <a href="">CONTACT</a>
+        <a href="">PLACEMENTS</a>
+        <a href="" class="a">ENQUIRY</a>
+        <a href="" class="a">91+ 8984933652</a>
+        <a href="" class="a">91+ 5472546736</a>
+    </nav>
+    <nav class="container">
+        <button>Global</button>
+        <button>Online</button>
+        <button>Karnataka</button>
+        <button>Maharastra</button>
+        <button>Tamilnadu</button>
+        <button>Telengana</button>
+        <button>Andhrapradesh</button>
+        <button>Madhyapradesh</button>
+        <button>Chandhighar</button>
+        <button>Hariyana</button>
+        <button>Odisha</button>
+        <button>Uttar pradesh</button>
+        <button>West bengal</button>
+        <button>New delhi</button>
+        <button>Gujurat</button>
+        <button>Kerla</button>
+    </nav>
+    <div class="container2">
+        <div class="items one">
+            <h4>LARGEST SOFTWARE TRAINING ORGANIZATION</h4>
+            <P>JSpiders is the world’s ace software course training organization with an aim to bridge the gap between the demands of the industry and the curriculum of educational institutions.</P> 
+            <P>With centers across the Globe, the institute is a platform where young minds are given the opportunity to build successful careers.</P>
+            <P>”JSpiders is a place where businesses find talent and dreams take flight."</P> 
+        </div>
+        <div class="items two">
+            <h4>PLACEMENT STATISTICS</h4>
+            <P>283947 Placed Students who have throught 60% aggregate</P>
+            <P>648369 Placed Students Non-IT</P>
+            <P>867337 Placed Student Who have graduated in IT/CS/IS</P>
+            <P>295069 Placed Students who have lessthan 60% aggregate in Degree</P>
+        </div>
+        <div class="items three">
+            <h4>PLACED STUDENTS</h4>
+            <div>Year</div>
+            <span>2025</span>
+            <span>2024</span>
+            <span>2023</span>
+            <span>2022</span>
+            <span>2021</span>
+            <div>Degree</div>
+            <span>BE/BTECH</span>
+            <span>BSC/BCA</span>
+            <div>Mtech</div>
+            <span>ME/MTECH</span>
+            <span>MSC/MCA</span>
+            <h5>Wants to hire our student</h5>
+
+        </div>
+    </div> 
+    <div class="container3">
+        <div class="items four"> 
+            <h4>No.1</h4>
+            <p>Training Center in the World and also the Largest.</p>
+        </div>
+        <div class="items five">
+            <h4>3.1Lakhs</h4>
+            <p>Students have been Placed, and still counting!</p>
+        </div>
+        <div class="items six">
+            <h4>4870+</h4>
+            <p>Multinational companies hire from us, and the list is still growing.</p>
+
+        </div>
+        <div class="items seven">
+            <h4>27-32</h4>
+            <p>Companies conduct interviews every working day.</p>
+        </div>
+        <div class="items eight">
+            <h4>2000-3000</h4>
+            <p>Students attend interviews every day across companies.</p>
+        </div>
+        <div class="items nine">
+            <h4>4000-6000</h4>
+            <p>Students get placed in a Month across the Globe.</p>
+        </div>
+    </div>
+    <div class="container4">
+        <div class="items ten">
+            <h4>Course</h4>
+            <p>We have the most complete range of software training courses needed by the professionals around the world.Please do contact us for any queries related to the courses.</p>
+            <p class="a">Here are some of the popular courses we offer.</p>
+            <button>JAVA Fullstack</button>
+            <button class="b">Software Testing</button>
+            <button>MERN/MEAN</button>
+            <button class="b">Python Fullstack</button>
+
+        </div>
+    </div>
+     <div class="container5">
+        <div>2025 Jspider</div>
+        <div>Privacy</div>
+        <div>Qspiders</div>
+        <div>Pyspiders</div>
+        <div>91+64453728898</div>
+        <div>91+57252715563</div>
+        <div>91+ 8984933652</div>
+        <div>enquiry@jspiders.com<div>
+     </div>
+    </div>
+    
+</body>
+</html>
